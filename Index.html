@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Gold Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    background:#020b2f;
+    overflow:auto;
+}
+
+/* SPLASH */
+
+#splash{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:#000;
+    z-index:99999;
+}
+
+#splash img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MAIN */
+
+#mainContent{
+    display:none;
+    min-height:100vh;
+    padding:14px;
+    padding-bottom:120px;
+    background:linear-gradient(to bottom,#03113f,#00061d);
+}
+
+/* HEADER */
+
+.header{
+    width:100%;
+    padding:12px 18px;
+    border:1px solid rgba(255,215,0,0.15);
+    background:#041544;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h1{
+    color:#d4af37;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+.header span{
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* PAGE */
+
+.page{
+    margin-top:16px;
+}
+
+.page-title{
+    color:#fff;
+    font-size:26px;
+    font-weight:700;
+}
+
+.page-subtitle{
+    color:#a7a7a7;
+    margin-top:4px;
+    font-size:13px;
+    line-height:1.4;
+}
+
+/* CARD */
+
+.card{
+    margin-top:20px;
+    border:1px solid rgba(212,175,55,0.35);
+    border-radius:20px;
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+    background:rgba(0,0,40,0.45);
+}
+
+.card::before{
+    content:"🦁";
+    position:absolute;
+    font-size:150px;
+    opacity:0.04;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+}
+
+.card-title{
+    text-align:center;
+    color:#d4af37;
+    font-size:18px;
+    font-weight:700;
+}
+
+.line{
+    width:100%;
+    height:1px;
+    background:rgba(212,175,55,0.2);
+    margin:16px 0;
+}
+
+/* INPUT */
+
+.input-group{
+    margin-bottom:16px;
+    position:relative;
+    z-index:10;
+}
+
+.label{
+    display:block;
+    color:#fff;
+    font-size:13px;
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+.input{
+    width:100%;
+    height:50px;
+    border-radius:12px;
+    border:1px solid rgba(212,175,55,0.35);
+    background:#000a35;
+    padding:0 15px;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    position:relative;
+    z-index:100;
+}
+
+.input:focus{
+    border-color:#d4af37;
+}
+
+.input::placeholder{
+    color:#8f7a40;
+    font-size:13px;
+}
+
+/* BUTTONS */
+
+.gold-btn{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(to bottom,#ffe98d,#c28b12);
+    color:#3b2400;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:12px;
+    box-shadow:0 4px 15px rgba(255,215,0,0.2);
+}
+
+.dark-btn{
+    width:100%;
+    height:50px;
+    border-radius:25px;
+    border:1px solid rgba(212,175,55,0.35);
+    background:transparent;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:12px;
+}
+
+.dark-btn span{
+    color:#d4af37;
+    font-weight:700;
+}
+
+/* CHECK */
+
+.check{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.circle{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#d4af37;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#000;
+    font-weight:700;
+    font-size:14px;
+}
+
+.check p{
+    color:#fff;
+    font-size:13px;
+}
+
+.check span{
+    color:#d4af37;
+    font-weight:700;
+}
+
+/* LOGIN TAB */
+
+.tab-box{
+    display:flex;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.tab{
+    flex:1;
+    height:45px;
+    border-radius:12px;
+    border:1px solid rgba(212,175,55,0.35);
+    background:#000a35;
+    color:#d4af37;
+    font-size:13px;
+    font-weight:700;
+}
+
+.active{
+    background:linear-gradient(to bottom,#ffe98d,#c28b12);
+    color:#3b2400;
+}
+
+/* ALERT */
+
+.alert{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#d4af37;
+    color:#000;
+    padding:10px 20px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:13px;
+    z-index:999999;
+    display:none;
+}
+
+/* Error Alert Style */
+.alert-error {
+    background: #ff0000;
+    color: #fff;
+}
+
+/* DASHBOARD */
+
+#dashboardPage{
+    display:none;
+    padding-bottom:80px;
+}
+
+.top-nav{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+}
+
+.nav-btn{
+    background:#0f172a;
+    padding:15px;
+    border-radius:15px;
+    flex:1;
+    border:1px solid #1e293b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    color:white;
+    text-align:left;
+}
+
+.box-text h3{
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.box-text p{
+    font-size:11px;
+    color:#94a3b8;
+}
+
+.icon{
+    font-size:24px;
+}
+
+.bot-btn{
+    background:linear-gradient(135deg,#1e3a8a,#0f172a);
+    margin-top:15px;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid #3b82f6;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    width:100%;
+    text-align:left;
+    color:white;
+}
+
+.bot-text h3{
+    color:#facc15;
+    margin-bottom:5px;
+}
+
+.bot-text p{
+    font-size:12px;
+    color:#cbd5e1;
+}
+
+.bot-icon{
+    font-size:40px;
+}
+
+/* PREMIUM WALLET */
+
+.wallet-card{
+
+    margin-top:22px;
+
+    padding:22px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+    145deg,
+    #071133,
+    #0a1d52
+    );
+
+    border:
+    1px solid rgba(212,175,55,0.25);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.35);
+}
+
+.wallet-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.wallet-label{
+
+    color:#cbd5e1;
+
+    font-size:15px;
+
+    margin-bottom:8px;
+}
+
+.wallet-amount{
+
+    color:#facc15;
+
+    font-size:48px;
+
+    font-weight:700;
+}
+
+.wallet-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #facc15,
+    #d4af37
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:32px;
+
+    color:black;
+}
+
+.wallet-buttons{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:24px;
+}
+
+/* WITHDRAW */
+
+.withdraw-btn{
+
+    flex:1;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #2b2b2b,
+    #111
+    );
+
+    color:#facc15;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    border:
+    1px solid rgba(250,204,21,0.3);
+}
+
+/* DEPOSIT */
+
+.deposit-btn{
+
+    flex:1;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #facc15,
+    #d4af37
+    );
+
+    color:#000;
+
+    font-size:20px;
+
+    font-weight:700;
+}
+
+.btn-act{
+    padding:10px 20px;
+    border-radius:8px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+}
+
+/* ===== MODERN FOOTER ===== */
+
+.footer{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:95%;
+    max-width:500px;
+    height:95px;
+
+    background:#08153f;
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:40px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    padding:0 8px;
+
+    z-index:9999;
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,0.45);
+}
+
+/* NORMAL BUTTON */
+
+.foot-item{
+    background:none;
+    border:none;
+    outline:none;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    color:#aeb8d0;
+
+    font-size:12px;
+    font-weight:500;
+
+    gap:6px;
+
+    cursor:pointer;
+
+    flex:1;
+}
+
+/* ICON */
+
+.foot-icon{
+    font-size:28px;
+}
+
+/* ACTIVE HOME BUTTON */
+
+.foot-item.home-active{
+    width:95px;
+    height:95px;
+
+    background:#facc15;
+    color:#000;
+
+    border-radius:50%;
+
+    margin-top:-55px;
+
+    font-weight:700;
+
+    flex:none;
+
+    box-shadow:
+    0 0 35px rgba(250,204,21,0.7);
+}
+
+/* ACTIVE ICON */
+
+.foot-item.home-active .foot-icon{
+    font-size:34px;
+}
+/* ===== ANNOUNCEMENT STYLE ===== */
+
+.announcement-box{
+    width:90%;
+    max-width:500px;
+    margin:auto;
+    background:#08153f;
+    border:2px solid #132c7a;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    padding:14px 15px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.announce-icon{
+    font-size: 26px;
+    color: gold;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.marquee{
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.marquee-content{
+    display:inline-block;
+    white-space:nowrap;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    padding-left:100%;
+    animation:marqueeMove 12s linear infinite;
+}
+
+@keyframes marqueeMove{
+    0%{
+        transform:translateX(0);
+    }
+
+    100%{
+        transform:translateX(-100%);
+    }
+}
+/* =========================
+   RESPONSIVE MOBILE FIX
+========================= */
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#000c3a;
+}
+
+/* MAIN CONTENT */
+
+#mainContent{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+    overflow-x:hidden;
+    padding-bottom:90px;
+}
+
+/* FIX ALL CARDS */
+
+.card,
+.wallet,
+.announcement-box,
+.top-nav,
+.footer{
+    width:100%;
+    max-width:100%;
+}
+
+/* ROBOT ICON FIX */
+
+.bot-icon{
+    max-width:40px;
+    flex-shrink:0;
+}
+
+/* BOT BUTTON FIX */
+
+.bot-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    overflow:hidden;
+}
+
+.bot-text{
+    flex:1;
+    min-width:0;
+}
+
+.bot-text p{
+    white-space:normal;
+}
+
+.bot-icon{
+    font-size:40px;
+    flex-shrink:0;
+}
+
+/* MOBILE */
+
+@media screen and (max-width:430px){
+
+    .wallet{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .wallet button{
+        width:100%;
+    }
+
+}
+.foot-item{
+    transition:0.25s;
+}
+
+/* CLICK EFFECT */
+
+.foot-item:active{
+    transform:scale(0.92);
+}
+
+/* HOVER / ACTIVE STYLE */
+
+.foot-item:hover{
+    color:#fff;
+}
+
+/* ICON ANIMATION */
+
+.foot-icon{
+    transition:0.25s;
+}
+
+.foot-item:hover .foot-icon{
+    transform:translateY(-3px);
+}
+/* ===== GAME GRID ===== */
+
+.game-grid{
+    margin-top:25px;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+}
+
+/* GAME BUTTON */
+
+.game-item{
+    background:transparent;
+
+    border:none;
+
+    padding:0;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:0.25s;
+}
+
+/* CLICK EFFECT */
+
+.game-item:active{
+    transform:scale(0.95);
+}
+
+/* IMAGE */
+
+.game-item img{
+    width:120px;
+    height:120px;
+
+    object-fit:contain;
+
+    border-radius:22px;
+}
+
+/* TEXT */
+
+.game-item p{
+    color:white;
+
+    margin-top:8px;
+
+    font-size:16px;
+
+    font-weight:600;
+}
+/* BACK BUTTON */
+
+.back-btn{
+    width:40px;
+    height:40px;
+    border:none;
+    background:transparent;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+/* GAME MODE */
+
+.mode-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.mode-btn{
+
+    height:85px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#081a52;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    line-height:1.4;
+
+    box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+
+    transition:0.2s;
+}
+
+.mode-btn:active{
+
+    transform:scale(0.95);
+}
+
+.active-mode{
+
+    background:linear-gradient(
+    135deg,
+    #ffe27a,
+    #d4af37
+    );
+
+    color:#000;
+}
+/* ===== LOTTERY WALLET ===== */
+
+.wallet-card{
+    background:linear-gradient(135deg,#07133a,#0b1d5c);
+    padding:15px;
+    border-radius:18px;
+    margin-top:15px;
+    border:1px solid rgba(255,215,0,0.2);
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+
+.wallet-title{
+    color:#cbd5e1;
+    font-size:15px;
+    margin-top:5px;
+}
+
+/* BALANCE */
+
+.balance{
+    font-size:34px;
+    color:#ffd700;
+    font-weight:700;
+    margin:0;
+}
+
+/* BUTTON ROW */
+
+.wallet-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+/* COMMON BUTTON */
+
+.wallet-btn{
+    flex:1;
+    height:45px;
+    border:none;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:bold;
+}
+
+/* WITHDRAW BUTTON */
+
+.withdraw-btn{
+    background:linear-gradient(135deg,#ff6b3d,#ff3d3d);
+    color:white;
+    box-shadow:0 4px 10px rgba(255,80,80,0.35);
+}
+
+/* DEPOSIT BUTTON */
+
+.deposit-btn{
+    background:linear-gradient(135deg,#34d399,#10b981);
+    color:white;
+    box-shadow:0 4px 10px rgba(16,185,129,0.35);
+}
+
+/* COLOR BUTTONS */
+
+.color-btn{
+    flex:1;
+    height:48px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:18px;
+    font-weight:700;
+}
+
+/* GREEN */
+
+.green{
+    background:#22c55e;
+}
+
+/* VIOLET */
+
+.violet{
+    background:#a855f7;
+}
+
+/* RED */
+
+.red{
+    background:#ef4444;
+}
+/* BUTTON CLICK EFFECT */
+
+.wallet-btn,
+.color-btn,
+.big-btn,
+.small-btn{
+
+    transition:0.18s;
+    cursor:pointer;
+}
+
+/* PRESS EFFECT */
+
+.wallet-btn:active,
+.color-btn:active,
+.big-btn:active,
+.small-btn:active{
+
+    transform:scale(0.94);
+
+    opacity:0.85;
+}
+/* TIMER BOX */
+
+.timer-box{
+
+    margin-top:22px;
+
+    background:linear-gradient(
+    135deg,
+    #0b1d5c,
+    #07133a
+    );
+
+    border:1px solid rgba(255,215,0,0.25);
+
+    border-radius:22px;
+
+    padding:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 0 18px rgba(255,215,0,0.12);
+}
+
+/* LEFT */
+
+.timer-left h2{
+
+    color:#ffd700;
+
+    font-size:22px;
+
+    margin-top:8px;
+
+    font-weight:700;
+}
+
+/* RIGHT */
+
+.timer-right{
+
+    text-align:right;
+}
+
+.timer-right h1{
+
+    color:white;
+
+    font-size:42px;
+
+    margin-top:8px;
+
+    font-weight:800;
+}
+
+/* LABEL */
+
+.timer-label{
+
+    color:#cbd5e1;
+
+    font-size:13px;
+}
+
+/* ===== NUMBER BOX ===== */
+
+.number-box{
+
+    margin-top:20px;
+
+    background:#05002f;
+
+    border-radius:25px;
+
+    padding:18px;
+
+    padding-left:8px;
+    padding-right:8px;
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:10px;
+
+    box-shadow:
+    inset 0 0 20px rgba(255,255,255,0.03),
+    0 0 15px rgba(0,0,0,0.5);
+}
+
+/* ===== REALISTIC BALL ===== */
+
+.ball{
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:34px;
+    font-weight:800;
+
+    color:white;
+
+    position:relative;
+
+    margin:auto;
+
+    box-shadow:
+    inset -6px -6px 12px rgba(0,0,0,0.25),
+    inset 6px 6px 12px rgba(255,255,255,0.15),
+    0 0 12px rgba(255,255,255,0.15);
+
+    transition:0.2s;
+}
+
+/* CLICK EFFECT */
+
+.ball:active{
+
+    transform:scale(0.90);
+
+}
+
+/* SHINE EFFECT */
+
+.ball::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:8px;
+    left:12px;
+
+    width:18px;
+    height:18px;
+
+    background:rgba(255,255,255,0.8);
+
+    border-radius:50%;
+
+    filter:blur(2px);
+
+}
+
+/* COLORS */
+
+.ball.green{
+
+    background:
+    radial-gradient(circle at top left,
+    #d8ffe4,
+    #22c55e 60%,
+    #0f7a38);
+
+}
+
+.ball.red{
+
+    background:
+    radial-gradient(circle at top left,
+    #ffe1e1,
+    #ef4444 60%,
+    #9f1239);
+
+}
+.ball.violet{
+
+background:
+linear-gradient(
+90deg,
+#ef4444 0%,
+#ef4444 50%,
+#a855f7 50%,
+#a855f7 100%
+);
+
+}
+
+/* 5 SPECIAL */
+
+.ball.mix-five{
+
+background:
+linear-gradient(
+90deg,
+#22c55e 0%,
+#22c55e 50%,
+#a855f7 50%,
+#a855f7 100%
+);
+
+}
+
+/* ===== MULTI BUTTON BOX ===== */
+
+.multi-box{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:18px;
+
+    overflow-x:auto;
+
+    padding-bottom:4px;
+
+    scrollbar-width:none;
+}
+
+.multi-box::-webkit-scrollbar{
+    display:none;
+}
+
+/* ===== BUTTON ===== */
+
+.multi-btn{
+
+    min-width:72px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#06003d;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    flex-shrink:0;
+
+    transition:0.18s;
+
+    box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* CLICK EFFECT */
+
+.multi-btn:active{
+
+    transform:scale(0.90);
+
+    opacity:0.8;
+}
+
+/* ACTIVE */
+
+.active-multi{
+
+    background:#22c55e;
+
+    color:white;
+
+    box-shadow:
+    0 0 15px rgba(34,197,94,0.5);
+
+}
+
+/* RANDOM BUTTON */
+
+.random-btn{
+
+    background:transparent;
+
+    border:2px solid #ff4d4d;
+
+    color:#ff4d4d;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="alert" id="alertBox"></div>
+
+<div id="splash">
+    <img src="https://i.ibb.co/CNzNPCC/IMG-20260525-110316.jpg">
+</div>
+
+<div id="mainContent">
+
+<div class="header">
+
+    <!-- BACK BUTTON ONLY LOTTERY PAGE -->
+    <button class="back-btn"
+    id="homeBackBtn"
+    onclick="closeLottery()"
+    style="display:none;">
+        ‹
+    </button>
+
+    <h1>ROYAL GOLD GAME</h1>
+
+    <span>🇺🇸 EN</span>
+
+</div>
+
+    <!-- REGISTER PAGE -->
+
+    <div id="registerPage" class="page">
+
+        <h1 class="page-title">Register</h1>
+
+        <p class="page-subtitle">
+            Please register by phone number or email
+        </p>
+
+        <div class="card">
+
+            <div class="card-title">💳 Register your phone</div>
+
+            <div class="line"></div>
+
+            <div class="input-group">
+                <label class="label">📞 Phone number</label>
+                <input type="tel" id="regPhone" class="input" placeholder="+91 Enter number">
+            </div>
+
+            <div class="input-group">
+                <label class="label">🔒 Set password</label>
+                <input type="password" id="regPass" class="input" placeholder="Set password">
+            </div>
+
+            <div class="input-group">
+                <label class="label">🛡️ Confirm password</label>
+                <input type="password" id="regConfirm" class="input" placeholder="Confirm password">
+            </div>
+
+            <div class="input-group">
+                <label class="label">🎁 INVITE CODE</label>
+                <input type="text" id="inviteCode" class="input" placeholder="Enter invite code">
+            </div>
+
+            <div class="check">
+                <div class="circle">✓</div>
+                <p>I have read and agree <span>(Privacy Agreement)</span></p>
+            </div>
+
+            <button class="gold-btn" onclick="registerUser()">Register</button>
+
+            <button class="dark-btn" onclick="openLogin()">
+                I have an account <span>Login</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- LOGIN PAGE -->
+
+    <div id="loginPage" class="page" style="display:none;">
+
+        <h1 class="page-title">Login</h1>
+
+        <p class="page-subtitle">
+            Please login using phone number or email
+        </p>
+
+        <div class="card">
+
+            <div class="card-title">👤 Login Account</div>
+
+            <div class="line"></div>
+
+            <div class="tab-box">
+                <button class="tab active">Phone Number</button>
+                <button class="tab">Email Login</button>
+            </div>
+
+            <div class="input-group">
+                <label class="label">📞 Phone number</label>
+                <input type="tel" id="loginPhone" class="input" placeholder="+91 Enter number">
+            </div>
+
+            <div class="input-group">
+                <label class="label">🔒 Password</label>
+                <input type="password" id="loginPass" class="input" placeholder="Password">
+            </div>
+
+            <div class="check">
+                <div class="circle">✓</div>
+                <p>Remember password</p>
+            </div>
+
+            <button class="gold-btn" onclick="loginUser()">Log in</button>
+
+            <button class="dark-btn" onclick="openRegister()">Register</button>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <!-- LOTTERY PAGE -->
+
+<div id="lotteryPage" style="display:none;">
+
+<!-- WALLET BOX -->
+
+<div style="
+background:linear-gradient(135deg,#07133a,#0b1d5c);
+padding:15px;
+border-radius:18px;
+margin-top:15px;
+color:white;
+border:1px solid rgba(255,215,0,0.2);
+box-shadow:0 0 15px rgba(0,0,0,0.4);
+">
+
+<h2 style="
+font-size:34px;
+color:#ffd700;
+margin:0;
+">₹0.00</h2>
+
+<p style="
+margin-top:3px;
+color:#cbd5e1;
+font-size:15px;
+">
+Wallet balance
+</p>
+
+<div style="
+display:flex;
+gap:10px;
+margin-top:15px;
+">
+
+<button style="
+flex:1;
+height:45px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#111,#333);
+color:#ffd700;
+font-size:17px;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+">
+Withdraw
+</button>
+
+<button style="
+flex:1;
+height:45px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#ffd700,#ffcc00);
+color:black;
+font-size:17px;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(255,215,0,0.4);
+">
+Deposit
+</button>
+
+</div>
+</div>
+<!-- GAME MODE BUTTONS -->
+
+<div class="mode-grid">
+
+    <button class="mode-btn">
+        WinGo<br>30Sec
+    </button>
+
+    <button class="mode-btn active-mode">
+        WinGo<br>1 Min
+    </button>
+
+    <button class="mode-btn">
+        WinGo<br>3 Min
+    </button>
+
+    <button class="mode-btn">
+        WinGo<br>5 Min
+    </button>
+
+</div>
+<!-- TIMER BOX -->
+
+<div class="timer-box">
+
+    <div class="timer-left">
+
+        <p class="timer-label">
+            Period
+        </p>
+
+        <h2 id="periodNumber">
+            20260526100011096
+        </h2>
+
+    </div>
+
+    <div class="timer-right">
+
+        <p class="timer-label">
+            Time Remaining
+        </p>
+
+        <h1 id="countdownTimer">
+            01:00
+        </h1>
+
+    </div>
+
+</div>
+<!-- COLOR BUTTONS -->
+
+<div style="
+display:flex;
+gap:10px;
+margin-top:25px;
+">
+
+<button class="color-btn green">
+    Green
+</button>
+
+<button class="color-btn violet">
+    Violet
+</button>
+
+<button class="color-btn red">
+    Red
+</button>
+
+</div>
+<!-- NUMBER BALLS -->
+
+<div class="number-box">
+
+<div class="ball violet">0</div>
+<div class="ball green">1</div>
+<div class="ball red">2</div>
+<div class="ball green">3</div>
+<div class="ball red">4</div>
+
+<div class="ball mix-five">5</div>
+<div class="ball red">6</div>
+<div class="ball green">7</div>
+<div class="ball red">8</div>
+<div class="ball green">9</div>
+
+</div>
+
+<!-- MULTIPLIER BUTTONS -->
+
+<div class="multi-box">
+
+<button class="multi-btn random-btn">
+Random
+</button>
+
+<button class="multi-btn active-multi">
+X1
+</button>
+
+<button class="multi-btn">
+X5
+</button>
+
+<button class="multi-btn">
+X10
+</button>
+
+<button class="multi-btn">
+X20
+</button>
+
+<button class="multi-btn">
+X50
+</button>
+
+<button class="multi-btn">
+X100
+</button>
+
+</div>
+<!-- BIG SMALL -->
+
+<div style="
+display:flex;
+margin-top:25px;
+border-radius:40px;
+overflow:hidden;
+">
+
+<button class="big-btn" style="
+flex:1;
+height:60px;
+border:none;
+background:#f59e0b;
+color:white;
+font-size:26px;
+font-weight:bold;
+">
+Big
+</button>
+
+<button class="small-btn" style="
+flex:1;
+height:60px;
+border:none;
+background:#3b82f6;
+color:white;
+font-size:26px;
+font-weight:bold;
+">
+Small
+</button>
+
+</div>
+
+</div>
+
+    <div id="dashboardPage">
+    <div id="homeScreen">
+
+        <!-- TOP NAVIGATION BUTTONS -->
+
+<div class="top-nav">
+
+    <button class="nav-btn" onclick="alert('Wheel Of Fortune Open')">
+
+        <div class="box-text">
+            <h3>Wheel of fortune</h3>
+            <p>Spin & Win Gold</p>
+        </div>
+
+        <div class="icon">💰</div>
+
+    </button>
+
+    <button class="nav-btn" onclick="alert('VIP Open')">
+
+        <div class="box-text">
+            <h3>VIP privileges</h3>
+            <p>Exclusive Rewards</p>
+        </div>
+
+        <div class="icon">👑</div>
+
+    </button>
+
+</div>
+
+<!-- OFFICIAL BOT BUTTON -->
+
+<button class="bot-btn" onclick="alert('Telegram Bot Open')">
+
+    <div class="bot-text">
+        <h3>OFFICIAL BOT</h3>
+        <p>Follow our telegram robot to get gift codes and support.</p>
+    </div>
+
+    <div class="bot-icon">🤖</div>
+
+</button>
+<!-- ANNOUNCEMENT BOX START -->
+<div class="announcement-box">
+    <div class="announce-icon">📢</div>
+    <div class="marquee">
+        <div class="marquee-content">
+            ➡️🎉🎉 Welcome to Royal Gold Platform 100% Trusted Platform 🎉🎉➡️
+        </div>
+    </div>
+</div>
+<!-- ANNOUNCEMENT BOX END -->
+<!-- PREMIUM WALLET -->
+
+<div class="wallet-card">
+
+    <div class="wallet-title">
+        Wallet balance
+    </div>
+
+    <div class="balance">
+        ₹0.00
+    </div>
+
+    <div class="wallet-buttons">
+
+        <button class="wallet-btn withdraw-btn">
+            Withdraw
+        </button>
+
+        <button class="wallet-btn deposit-btn">
+            Deposit
+        </button>
+
+    </div>
+
+</div>
+<!-- GAME MENU -->
+
+<div class="game-grid">
+
+    <!-- LOTTERY -->
+
+    <div class="game-item" onclick="openLottery()">
+
+    <img 
+    src="https://i.ibb.co/rf6Qv3Pd/file-00000000c0c0720b9d416ff5c4133b3c.png"
+    style="
+    width:120px;
+    height:120px;
+    border-radius:20px;
+    object-fit:cover;
+    margin-bottom:10px;
+    ">
+
+    <p>Lottery</p>
+
+</div>
+
+</div>
+<!-- MODERN BOTTOM MENU -->
+
+<div class="footer">
+
+    <button class="foot-item">
+        <div class="foot-icon">💖</div>
+        <span>Promo</span>
+    </button>
+
+    <button class="foot-item">
+        <div class="foot-icon">🎁</div>
+        <span>Activity</span>
+    </button>
+
+    <button class="foot-item home-active">
+        <div class="foot-icon">🏠</div>
+        <span>Home</span>
+    </button>
+
+    <button class="foot-item">
+        <div class="foot-icon">💳</div>
+        <span>Wallet</span>
+    </button>
+
+    <button class="foot-item">
+        <div class="foot-icon">👤</div>
+        <span>Account</span>
+    </button>
+
+</div>
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+<script>
+/* COUNTDOWN TIMER */
+
+let time = 60;
+
+setInterval(()=>{
+
+    let minutes = Math.floor(time / 60);
+
+    let seconds = time % 60;
+
+    seconds = seconds < 10 ? "0"+seconds : seconds;
+
+    document.getElementById("countdownTimer").innerText =
+    `${minutes}:${seconds}`;
+
+    if(time <= 0){
+
+        time = 60;
+
+        let current =
+        document.getElementById("periodNumber").innerText;
+
+        document.getElementById("periodNumber").innerText =
+(BigInt(current) + 1n).toString();
+    }
+
+    time--;
+
+},1000);
+function openLottery(){
+
+    document.getElementById("homeScreen").style.display = "none";
+
+    document.getElementById("lotteryPage").style.display = "block";
+
+    document.getElementById("homeBackBtn").style.display = "block";
+}
+
+function closeLottery(){
+
+    document.getElementById("lotteryPage").style.display = "none";
+
+    document.getElementById("homeScreen").style.display = "block";
+
+    document.getElementById("homeBackBtn").style.display = "none";
+}
+window.onload = () => {
+
+    setTimeout(() => {
+
+        document.getElementById("splash").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+    }, 3000);
+
+};
+
+function showAlert(message, isError = false){
+
+    const alertBox = document.getElementById("alertBox");
+
+    alertBox.innerText = message;
+
+    if(isError) {
+        alertBox.classList.add("alert-error");
+    } else {
+        alertBox.classList.remove("alert-error");
+    }
+
+    alertBox.style.display = "block";
+
+    setTimeout(() => {
+        alertBox.style.display = "none";
+    }, 2500);
+
+}
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function registerUser(){
+
+    let phone = document.getElementById("regPhone").value.trim();
+    let pass = document.getElementById("regPass").value;
+    let confirm = document.getElementById("regConfirm").value;
+
+    if(phone === "" || pass === "" || confirm === ""){
+        showAlert("Please fill all fields", true);
+        return;
+    }
+
+    if(phone.length !== 10) {
+        showAlert("Please Enter your 10digit number", true);
+        return;
+    }
+
+    if(pass !== confirm){
+        showAlert("Wrong password", true);
+        return;
+    }
+
+    let alreadyUser = users.find(user => user.phone === phone);
+
+    if(alreadyUser){
+        showAlert("This number is already registered", true);
+        return;
+    }
+
+    users.push({
+        phone:phone,
+        password:pass
+    });
+
+    localStorage.setItem("users",JSON.stringify(users));
+
+    showAlert("Registration successful");
+
+    setTimeout(() => {
+
+        document.getElementById("registerPage").style.display = "none";
+        document.getElementById("dashboardPage").style.display = "block";
+
+    }, 1000);
+
+}
+
+function loginUser(){
+
+    let phone = document.getElementById("loginPhone").value.trim();
+    let pass = document.getElementById("loginPass").value;
+
+    let user = users.find(user => user.phone === phone);
+
+    if(!user){
+        showAlert("Phone number wrong", true);
+        return;
+    }
+
+    if(user.password !== pass){
+        showAlert("Password wrong", true);
+        return;
+    }
+
+    showAlert("Login successful");
+
+    setTimeout(() => {
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboardPage").style.display = "block";
+
+    }, 1000);
+
+}
+
+function openLogin(){
+
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+
+}
+
+function openRegister(){
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
